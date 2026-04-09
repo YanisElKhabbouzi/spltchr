@@ -1,0 +1,31 @@
+stages:
+  - build
+
+variables:
+  # Nom de l'image dans le registry GitLab
+  IMAGE_TAG_SHA: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  IMAGE_TAG_LATEST: $CI_REGISTRY_IMAGE:latest
+
+build-and-push:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    # Connexion au registry GitLab
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    
+    # Build avec les deux tags
+    - docker build -t $IMAGE_TAG_SHA -t $IMAGE_TAG_LATEST .
+    
+    # Push des images
+    - docker push $IMAGE_TAG_SHA
+    - docker push $IMAGE_TAG_LATEST
+    
+    # Optionnel : nettoyer pour gagner de l'espace sur le runner
+    - docker logout $CI_REGISTRY
+  cache:
+    paths:
+      - .m2/repository
+  only:
+    - main  # ou 'master', selon ta branche de prod

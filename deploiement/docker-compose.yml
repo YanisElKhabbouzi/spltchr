@@ -1,0 +1,37 @@
+
+services:
+  front:
+    image: registry.gitlab.com/univlille/startupweek/2026/groupe-12/front-js:latest
+    restart: always
+    ports:
+      - "8080:80"
+
+
+  back:
+    image: registry.gitlab.com/univlille/startupweek/2026/groupe-12/server:latest
+    restart: always
+    ports:
+      - "8081:8888"
+    environment:
+
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/spltchr
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SERVER_PORT=8888
+      - SPRING_PROFILES_ACTIVE=prod
+
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: spltchr
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

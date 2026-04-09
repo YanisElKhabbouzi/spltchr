@@ -1,0 +1,49 @@
+body {
+    background-color: #00A3E0; /* Background color */
+    font-family: Arial, sans-serif; /* Font style */
+}
+
+.login-container {
+    width: 500px; /* Width of the login box */
+    background-color: #0B66A2; /* Background color for the form */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add some shadow */
+    padding: 20px; /* Padding inside the form */
+    margin: auto; /* Center the form */
+    text-align: center; /* Center text */
+    margin-top: 100px; /* Space from top */
+    color:white;
+}
+
+h1 {
+    margin-bottom: 20px; /* Space under the heading */
+}
+
+label {
+    display: block; /* Make labels block level */
+    margin-bottom: 5px; /* Space below labels */
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%; /* Full width */
+    padding: 10px; /* Padding inside inputs */
+    margin: 10px 0; /* Space around inputs */
+    border: 1px solid #ccc; /* Input border */
+    border-radius: 5px; /* Input border radius */
+}
+
+.submit-button  { 
+    background-color: #FFE300 !important;
+ /* Button color */
+    color: #000 !important; /* Button text color */
+    border: none; /* No border */
+    padding: 10px; /* Button padding */
+    border-radius: 5px; /* Button rounded corners */
+    cursor: pointer; /* Cursor change on hover */
+    font-weight: bold; /* Bold text */
+}
+
+.submit-button:hover {
+    background-color: #FFA500; /* Darker on hover */
+}

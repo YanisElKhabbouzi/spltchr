@@ -1,0 +1,2 @@
+INSERT INTO spltchr_user (mail, password) VALUES ('m.b@gmail.com', '1234'), ('t.s@gmail.com', '5678'), ('j.s@gmail.com', '1011');
+INSERT INTO spltchr_authorities (mail, authority) VALUES ('m.b@gmail.com', 'ROLE_USER'), ('t.s@gmail.com', 'ROLE_USER'), ('j.s@gmail.com',  'ROLE_ADMIN');
